@@ -26,6 +26,8 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "CapgoIntercom")
 public class CapgoIntercomPlugin extends Plugin {
 
+    private final String pluginVersion = "9.0.0";
+
     private static final String TAG = "CapgoIntercom";
     private final IntercomPushClient intercomPushClient = new IntercomPushClient();
     private UnreadConversationCountListener unreadListener;
@@ -466,5 +468,16 @@ public class CapgoIntercomPlugin extends Plugin {
             }
         }
         return list;
+    }
+
+    @PluginMethod
+    public void getPluginVersion(final PluginCall call) {
+        try {
+            final JSObject ret = new JSObject();
+            ret.put("version", this.pluginVersion);
+            call.resolve(ret);
+        } catch (final Exception e) {
+            call.reject("Could not get plugin version", e);
+        }
     }
 }
