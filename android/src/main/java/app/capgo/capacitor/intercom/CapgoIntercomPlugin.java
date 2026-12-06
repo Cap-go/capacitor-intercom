@@ -26,7 +26,7 @@ import org.json.JSONObject;
 @CapacitorPlugin(name = "CapgoIntercom")
 public class CapgoIntercomPlugin extends Plugin {
 
-    private final String pluginVersion = "9.0.0";
+    private final String pluginVersion = "9.1.0";
 
     private static final String TAG = "CapgoIntercom";
     private final IntercomPushClient intercomPushClient = new IntercomPushClient();

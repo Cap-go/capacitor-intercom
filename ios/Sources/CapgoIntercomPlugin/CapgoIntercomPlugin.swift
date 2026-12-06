@@ -59,7 +59,7 @@ public class CapgoIntercomPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
 
-    private let pluginVersion: String = "9.0.0"
+    private let pluginVersion: String = "9.1.0"
 
     private var showObserver: NSObjectProtocol?
     private var hideObserver: NSObjectProtocol?
