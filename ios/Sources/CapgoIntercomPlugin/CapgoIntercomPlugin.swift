@@ -55,8 +55,11 @@ public class CapgoIntercomPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setBottomPadding", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "sendPushTokenToIntercom", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "receivePush", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "getUnreadConversationCount", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "getUnreadConversationCount", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getPluginVersion", returnType: CAPPluginReturnPromise)
     ]
+
+    private let pluginVersion: String = "9.0.0"
 
     private var showObserver: NSObjectProtocol?
     private var hideObserver: NSObjectProtocol?
@@ -404,5 +407,9 @@ public class CapgoIntercomPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func getUnreadConversationCount(_ call: CAPPluginCall) {
         let count = Intercom.unreadConversationCount()
         call.resolve(["count": count])
+    }
+
+    @objc func getPluginVersion(_ call: CAPPluginCall) {
+        call.resolve(["version": self.pluginVersion])
     }
 }

@@ -94,4 +94,8 @@ export class CapgoIntercomWeb extends WebPlugin implements CapgoIntercomPlugin {
   async getUnreadConversationCount(): Promise<IntercomUnreadCountResult> {
     throw this.unimplemented('Not implemented on web.');
   }
+
+  async getPluginVersion(): Promise<{ version: string }> {
+    return { version: 'web' };
+  }
 }

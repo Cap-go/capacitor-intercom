@@ -140,6 +140,14 @@ export interface CapgoIntercomPlugin {
    * Remove all event listeners.
    */
   removeAllListeners(): Promise<void>;
+
+  /**
+   * Get the native Capacitor plugin version.
+   *
+   * @returns Promise that resolves with the plugin version
+   * @since 9.0.0
+   */
+  getPluginVersion(): Promise<{ version: string }>;
 }
 
 export interface IntercomLoadOptions {

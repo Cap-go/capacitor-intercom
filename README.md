@@ -278,6 +278,7 @@ This approach is compatible with any other Firebase plugin, you control the rout
 * [`addListener('windowDidHide', ...)`](#addlistenerwindowdidhide-)
 * [`addListener('unreadCountDidChange', ...)`](#addlistenerunreadcountdidchange-)
 * [`removeAllListeners()`](#removealllisteners)
+* [`getPluginVersion()`](#getpluginversion)
 * [Interfaces](#interfaces)
 
 </docgen-index>
@@ -655,6 +656,21 @@ removeAllListeners() => Promise<void>
 ```
 
 Remove all event listeners.
+
+--------------------
+
+
+### getPluginVersion()
+
+```typescript
+getPluginVersion() => Promise<{ version: string; }>
+```
+
+Get the native Capacitor plugin version.
+
+**Returns:** <code>Promise&lt;{ version: string; }&gt;</code>
+
+**Since:** 9.0.0
 
 --------------------
 
